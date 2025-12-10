@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Mon Nom</title>
+  <meta name="description" content="Portfolio simple et responsive en une seule page." />
+  <style>
+    /* ===== Variables & Reset ===== */
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#9aa6b2;
+      --accent:#7dd3fc; /* cyan */
+      --glass: rgba(255,255,255,0.04);
+      --radius: 12px;
+      --max-width:1100px;
+      --gap:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg), #071022 120%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:40px 20px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    /* ===== Layout ===== */
+    .container{width:100%;max-width:var(--max-width);}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:grid;place-items:center;color:#072033;font-weight:700}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:0.95rem}
+    nav a:hover{color:var(--accent)}
+
+    main{display:grid;grid-template-columns:1fr 380px;gap:var(--gap)}
+
+    /* ===== Left column (main content) ===== */
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:22px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    .hero{display:flex;gap:18px;align-items:center}
+    .avatar{flex-shrink:0;width:120px;height:120px;border-radius:16px;overflow:hidden;background:var(--glass);display:grid;place-items:center}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .hero h1{margin:0 0 6px 0;font-size:1.5rem}
+    .hero p{margin:0;color:var(--muted)}
+
+    .section{margin-top:18px}
+    .section h2{margin:0 0 12px 0;font-size:1.05rem}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{background:var(--glass);padding:8px 12px;border-radius:999px;font-size:0.9rem;color:var(--muted)}
+
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:0 0 6px 0;font-size:0.98rem}
+    .project p{margin:0;color:var(--muted);font-size:0.9rem}
+    .project a{display:inline-block;margin-top:8px;font-size:0.9rem;color:var(--accent);text-decoration:none}
+
+    /* ===== Right column (sidebar) ===== */
+    aside{position:sticky;top:40px;height:fit-content}
+    .contact-list{display:flex;flex-direction:column;gap:8px}
+    .contact-item{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:0.95rem}
+    .contact-item a{color:var(--muted);text-decoration:none}
+    .contact-item a:hover{color:var(--accent)}
+
+    .cta{display:block;margin-top:12px;padding:12px;border-radius:10px;text-align:center;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#062233;font-weight:600;text-decoration:none}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    /* ===== Responsiveness ===== */
+    @media (max-width:980px){
+      main{grid-template-columns:1fr}
+      aside{position:static}
+      .projects{grid-template-columns:1fr}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    a.inline-link{color:var(--accent);text-decoration:none}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+
+    /* subtle hover */
+    .project:hover{transform:translateY(-4px);transition:transform 200ms ease}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">MN</div>
+        <div>
+          <div style="font-weight:700">Mon Nom</div>
+          <div class="muted" style="font-size:0.85rem">Développeur · Designer · Créateur</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">À propos</a>
+        <a href="#projects">Projets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Left column -->
+      <section>
+        <article class="card hero">
+          <div class="avatar" aria-hidden="true">
+            <!-- replace src with your photo -->
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=60" alt="Portrait">
+          </div>
+          <div>
+            <h1>Bonjour — Je suis Mon Nom</h1>
+            <p class="muted">Je crée des sites web simples, beaux et accessibles. J'aime transformer de bonnes idées en produits digitaux.</p>
+            <div style="margin-top:10px" class="tags">
+              <div class="skill">HTML</div>
+              <div class="skill">CSS</div>
+              <div class="skill">JavaScript</div>
+              <div class="skill">UI/UX</div>
+            </div>
+          </div>
+        </article>
+
+        <article id="about" class="card section">
+          <h2>À propos</h2>
+          <p class="muted">Je suis un développeur frontend basé en [Ville]. J'aime construire des interfaces réactives et des expériences utilisateur soignées. J'apprécie le code propre, la typographie et les détails qui rendent un produit agréable à utiliser.</p>
+        </article>
+
+        <article id="projects" class="card section">
+          <h2>Projets récents</h2>
+          <div class="projects">
+            <div class="project">
+              <h3>Site vitrine — Restaurant</h3>
+              <p class="muted">Conception et intégration d'un site responsive avec menu et galerie.</p>
+              <a href="#">Voir le projet →</a>
+            </div>
+            <div class="project">
+              <h3>Application Todo</h3>
+              <p class="muted">Petite application JS pour gérer des tâches avec stockage local.</p>
+              <a href="#">Voir le projet →</a>
+            </div>
+            <div class="project">
+              <h3>Portfolio personnel</h3>
+              <p class="muted">Page simple et accessible pour présenter mon travail.</p>
+              <a href="#">Voir le projet →</a>
+            </div>
+            <div class="project">
+              <h3>Landing page produit</h3>
+              <p class="muted">Landing optimisée pour la conversion et le référencement.</p>
+              <a href="#">Voir le projet →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card section">
+          <h2>Compétences</h2>
+          <div class="skills">
+            <div class="skill">Responsive design</div>
+            <div class="skill">Accessibilité (a11y)</div>
+            <div class="skill">Sass / PostCSS</div>
+            <div class="skill">React (basics)</div>
+            <div class="skill">Git</div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Right column -->
+      <aside>
+        <div class="card">
+          <h2>Contact</h2>
+          <div class="contact-list" id="contact">
+            <div class="contact-item">✉️ <a href="mailto:prenom.nom@example.com">prenom.nom@example.com</a></div>
+            <div class="contact-item">🔗 <a href="#">linkedin.com/in/votreprofil</a></div>
+            <div class="contact-item">🐙 <a href="#">github.com/votreprofil</a></div>
+            <div class="contact-item muted">📍 Ville, Pays</div>
+          </div>
+
+          <a class="cta" href="mailto:prenom.nom@example.com">Me contacter</a>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Télécharger CV</h2>
+          <p class="muted">Un CV propre et prêt à être partagé.</p>
+          <a class="cta" href="#">Télécharger</a>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Mon Nom — Créé avec ❤️ • Simple portfolio
+    </footer>
+  </div>
+
+  <script>
+    // script minimal : met l'année courante
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
